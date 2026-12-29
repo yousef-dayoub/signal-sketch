@@ -1,6 +1,6 @@
 :root {
-  --bg: #0b1620; --panel: #10202f; --panel2: #0d1c2a; --line: #1e3a4f;
-  --text: #e8f2f8; --muted: #9db8c8; --accent: #2ee6a8; --raw: #8fb8d8;
+  --bg: #f4f8fb; --panel: #ffffff; --panel2: #eef4f8; --line: #d4e2ec;
+  --text: #14242f; --muted: #5a7284; --accent: #0a9d6e; --raw: #3a7ca8;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
@@ -44,14 +44,14 @@ h2 { margin: 0 0 12px; font-size: 20px; }
 .legend { display: flex; gap: 18px; color: var(--muted); font-size: 14px; }
 .sw { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
 .sw.raw { background: var(--raw); } .sw.clean { background: var(--accent); }
-canvas { width: 100%; height: auto; display: block; background: #0a1a28; border-radius: 12px; }
+canvas { width: 100%; height: auto; display: block; background: #fbfdff; border-radius: 12px; }
 .metrics { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; color: var(--muted); font-size: 14px; }
 .metrics strong { color: var(--text); }
 .controls label { display: block; margin: 14px 0; color: var(--muted); }
 .controls output { float: right; color: var(--text); font-weight: 600; }
 input[type="range"] { width: 100%; accent-color: var(--accent); margin-top: 6px; }
 .row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-button { background: var(--accent); color: #06231a; border: 0; border-radius: 10px;
+button { background: var(--accent); color: #ffffff; border: 0; border-radius: 10px;
   padding: 10px 16px; font-weight: 700; cursor: pointer; font: inherit; }
 button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
 .note { color: var(--muted); font-size: 14px; }
@@ -72,7 +72,7 @@ button.ghost { background: transparent; color: var(--text); border: 1px solid va
 .method.get { background: rgba(46,230,168,.16); color: var(--accent); }
 .method.post { background: rgba(143,184,216,.18); color: var(--raw); }
 .status { color: var(--accent); font-size: 14px; }
-.code { background: #08131d; border: 1px solid var(--line); border-radius: 12px;
+.code { background: #f0f5f9; border: 1px solid var(--line); border-radius: 12px;
   padding: 16px; overflow: auto; font-size: 13px; min-height: 300px; margin: 0; }
 .kv div { display: flex; justify-content: space-between; gap: 16px;
   padding: 10px 0; border-bottom: 1px solid var(--line); }
