@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Sketch — A Learning Tool for Biomedical Engineering Students</title>
+<meta name="description" content="Signal Sketch is a free interactive learning tool for biomedical engineering students: explore synthetic ECG-like signals, noise, filtering, spectra and HRV metrics in the browser.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><span class="mark">∿</span>
+      <div><strong>Signal Sketch</strong><small>For biomedical engineering students</small></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" data-view="monitor" class="active">Monitor</button>
+      <button role="tab" data-view="analysis">Analysis</button>
+      <button role="tab" data-view="pipeline">Pipeline</button>
+      <button role="tab" data-view="api">API</button>
+      <button role="tab" data-view="sessions">Sessions</button>
+    </nav>
+    <div class="rail-card">
+      <span class="dot"></span> Synthetic engine online
+      <small>250 Hz · 6 s window · in-browser</small>
+    </div>
+    <p class="rail-note">A learning tool for biomedical engineering students. All data is generated locally from a
+    mathematical model. No patient or device data.</p>
+  </aside>
+
+  <div class="content">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Biomedical engineering × Software systems</p>
+        <h1 id="viewTitle">Live monitor</h1>
+        <p class="sub" id="viewSub">Generate a heartbeat-like signal, disturb it, clean it, measure the result.</p>
+      </div>
+      <span class="badge">100% synthetic data</span>
+    </header>
+
+    <section class="kpis" aria-label="Key metrics">
+      <article><small>Heart rate (detected)</small><strong id="kBpm">—</strong><span>bpm</span></article>
+      <article><small>Noise reduced</small><strong id="kNoise">—</strong><span>% roughness</span></article>
+      <article><small>Beats in window</small><strong id="kBeats">—</strong><span>peaks</span></article>
+      <article><small>SDNN</small><strong id="kSdnn">—</strong><span>ms</span></article>
+      <article><small>RMSSD</small><strong id="kRmssd">—</strong><span>ms</span></article>
+    </section>
+
+    <!-- MONITOR -->
+    <section class="view active" id="view-monitor">
+      <div class="grid-main">
+        <article class="panel stage">
+          <div class="panel-head"><h2>Before / after</h2>
+            <div class="legend"><span><i class="sw raw"></i>Raw</span><span><i class="sw clean"></i>Filtered</span></div>
+          </div>
+          <canvas id="scope" width="1100" height="380" role="img" aria-label="Noisy synthetic signal compared with filtered signal"></canvas>
+          <div class="metrics" id="metrics"></div>
+        </article>
+        <article class="panel controls">
+          <h2>Signal controls</h2>
+          <label>Heart rate <output id="hrOut"></output><input id="hr" type="range" min="45" max="140" value="72"></label>
+          <label>Noise level <output id="noiseOut"></output><input id="noise" type="range" min="0" max="100" value="35"></label>
+          <label>Baseline wander <output id="wanderOut"></output><input id="wander" type="range" min="0" max="100" value="30"></label>
+          <label>Filter strength <output id="filterOut"></output><input id="filter" type="range" min="0" max="100" value="55"></label>
+          <div class="row">
+            <button id="play" type="button">Pause</button>
+            <button id="shuffle" type="button" class="ghost">New trace</button>
+            <button id="preset" type="button" class="ghost">Preset: noisy ward</button>
+          </div>
+          <p class="note">Every control recomputes the full pipeline and all
+          metrics immediately — the same core the tests and the API view use.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section class="view" id="view-analysis">
+      <div class="grid-2">
+        <article class="panel"><h2>Frequency spectrum</h2>
+          <canvas id="spectrum" width="640" height="300"></canvas>
+          <p class="note">Magnitude by frequency (0–40 Hz) for raw vs filtered.</p></article>
+        <article class="panel"><h2>Amplitude distribution</h2>
+          <canvas id="histogram" width="640" height="300"></canvas>
+          <p class="note">Where samples spend their time: baseline cluster vs peak tail.</p></article>
+        <article class="panel"><h2>RR intervals</h2>
+          <canvas id="rrchart" width="640" height="260"></canvas>
+          <p class="note">Beat-to-beat intervals detected on the filtered trace.</p></article>
+        <article class="panel"><h2>Quality report</h2><div id="quality" class="kv"></div></article>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="view" id="view-pipeline">
+      <article class="panel">
+        <h2>Processing pipeline</h2>
+        <div class="flow">
+          <div class="node"><strong>Synthetic source</strong><small>model-based waveform<br>250 Hz sampling</small></div><span class="arrow">→</span>
+          <div class="node"><strong>Disturbance</strong><small>noise · mains hum<br>baseline wander</small></div><span class="arrow">→</span>
+          <div class="node"><strong>Cleanup</strong><small>baseline removal<br>low-pass smoothing</small></div><span class="arrow">→</span>
+          <div class="node"><strong>Detection</strong><small>peak finding<br>RR intervals</small></div><span class="arrow">→</span>
+          <div class="node"><strong>Presentation</strong><small>monitor · analysis<br>API responses</small></div>
+        </div>
+        <div class="grid-3">
+          <div class="mini"><h3>Separation of concerns</h3><p>The signal core is pure and DOM-free; the view only renders what the core returns. That is what makes it testable.</p></div>
+          <div class="mini"><h3>Measured, not eyeballed</h3><p>Every visual claim has a number behind it: roughness reduction, detected bpm, SDNN, RMSSD.</p></div>
+          <div class="mini"><h3>Honest scope</h3><p>An educational visualization with relative amplitudes — explicitly not a medical device or diagnostic tool.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- API -->
+    <section class="view" id="view-api">
+      <div class="grid-main">
+        <article class="panel">
+          <h2>API-first, even in a demo</h2>
+          <p class="note">The interface is designed as if a service sat behind it.
+          Pick an endpoint and run it — responses are produced live by the same
+          signal core, in the shape a real API would return.</p>
+          <div class="endpoints" id="endpoints"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Response</h2><span class="status" id="apiStatus">idle</span></div>
+          <pre id="apiOut" class="code">Choose an endpoint to run it.</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- SESSIONS -->
+    <section class="view" id="view-sessions">
+      <article class="panel">
+        <div class="panel-head"><h2>Synthetic sessions</h2>
+          <button id="regenSessions" type="button" class="ghost">Regenerate</button></div>
+        <p class="note">Fictional session summaries generated by the same engine —
+        the kind of list a real system would page through.</p>
+        <div class="table-wrap"><table id="sessionTable">
+          <thead><tr><th>Session</th><th>Profile</th><th>Rate</th><th>Noise</th><th>Quality</th><th>Beats</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Built by <strong>Mohammad Yousef Samir Dayoub</strong> — biomedical engineer
+      building medical and clinic systems, API-first.</p>
+    </footer>
+  </div>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
