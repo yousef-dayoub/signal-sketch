@@ -74,6 +74,10 @@ be, so it doubles as a software-design example:
 - **Measured, not eyeballed:** every visual claim has a number behind it.
 - **Tested:** `node tests/signal.test.mjs` exercises generation, filtering,
   peak detection, HRV, spectrum, and histogram without a browser.
+- **Multilingual:** the full interface speaks English, Arabic (with
+  right-to-left layout), French, German, Spanish, and Italian — pick from
+  the language selector; the choice is remembered. Strings live in
+  `src/i18n.js`, and `node tests/i18n.test.mjs` enforces key parity.
 
 ## Honest scope
 
